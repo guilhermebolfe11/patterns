@@ -1,0 +1,12 @@
+{
+  "name": "design-pattern-examples",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "examples": "node scripts/run-typescript-examples.cjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

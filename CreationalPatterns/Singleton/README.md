@@ -22,6 +22,8 @@ The Singleton is usually implemented with:
 - A static field to store the unique instance.
 - A static method to access the instance.
 
+The C# example uses `Lazy<T>` and the Go example uses `sync.Once` to make initialization thread-safe.
+
 ```mermaid
 classDiagram
     class Singleton {

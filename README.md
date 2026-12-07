@@ -17,8 +17,19 @@ Design patterns are proven solutions to common problems in software design. They
   - [Bridge](./StructuralPatterns/Bridge/README.md)
   - [Composite](./StructuralPatterns/Composite/README.md)
   - [Decorator](./StructuralPatterns/Decorator/README.md)
-  - [Facade](./StructuralPatterns/Facade/README.md)  
+  - [Facade](./StructuralPatterns/Facade/README.md)
 - **Behavioral Patterns**: Concerned with object interaction and responsibility.
+  - [Chain of Responsibility](./BehavioralPatterns/ChainOfResponsibility/README.md)
+  - [Command](./BehavioralPatterns/Command/README.md)
+  - [Interpreter](./BehavioralPatterns/Interpreter/README.md)
+  - [Iterator](./BehavioralPatterns/Iterator/README.md)
+  - [Mediator](./BehavioralPatterns/Mediator/README.md)
+  - [Memento](./BehavioralPatterns/Memento/README.md)
+  - [Observer](./BehavioralPatterns/Observer/README.md)
+  - [State](./BehavioralPatterns/State/README.md)
+  - [Strategy](./BehavioralPatterns/Strategy/README.md)
+  - [Template Method](./BehavioralPatterns/TemplateMethod/README.md)
+  - [Visitor](./BehavioralPatterns/Visitor/README.md)
 
 ## Structure of the Repository
 Each pattern will have:
@@ -32,6 +43,10 @@ Each pattern will have:
 1. Browse the folders for the pattern you are interested in.
 2. Read the description and study the example code.
 3. Run or adapt the code for your own projects.
+
+## Validate the Examples
+
+The GitHub Actions workflow builds and runs every C# and Go example, and type-checks and runs every TypeScript example. To validate TypeScript locally, run `npm ci`, then `npm run typecheck` and `npm run examples`. C# projects target .NET 9, and Go examples are independent modules.
 
 ## Contribution
 Contributions are welcome! Feel free to submit pull requests with new patterns, improvements, or examples in different languages.

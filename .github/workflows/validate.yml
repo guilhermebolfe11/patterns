@@ -1,0 +1,57 @@
+name: Validate examples
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run examples
+
+  csharp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build and run every C# example
+        shell: pwsh
+        run: |
+          $projects = Get-ChildItem -Recurse -Filter *.csproj
+          if ($projects.Count -eq 0) { throw "No C# projects were found." }
+          foreach ($project in $projects) {
+            Write-Host "Running $($project.FullName)"
+            dotnet run --project $project.FullName --configuration Release
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Test and run every Go example
+        shell: bash
+        run: |
+          mapfile -d '' modules < <(find . -name go.mod -print0)
+          if [ "${#modules[@]}" -eq 0 ]; then
+            echo "No Go modules were found."
+            exit 1
+          fi
+          for module in "${modules[@]}"; do
+            directory="${module%/*}"
+            echo "Testing and running $directory"
+            (cd "$directory" && go test ./... && go run .)
+          done
